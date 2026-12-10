@@ -639,12 +639,14 @@
       if (e.key === 'Escape') closeMembershipModal();
     });
 
-    // 跨世代 iOS (iOS 14 ~ 26+) 剪貼簿安全複製機制
+    // 電腦版與行動端跨環境（含 iframe 嵌入）剪貼簿安全複製機制
     function executeCopyText(code) {
+      // 1. 優先在點擊事件的同步堆疊中執行 execCommand，確保跨網域 iframe 環境下桌面版瀏覽器可即時複製
+      fallbackCopy(code);
+
+      // 2. 若現代 Clipboard API 可用，並行寫入作為雙重保障
       if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard.writeText(code).catch(() => fallbackCopy(code));
-      } else {
-        fallbackCopy(code);
+        navigator.clipboard.writeText(code).catch(() => {});
       }
     }
 
@@ -652,24 +654,24 @@
       try {
         const tempInput = document.createElement('textarea');
         tempInput.value = code;
-        // iOS Safari 相容寫法：不設 readonly 避免 Safari 禁止選取
-        tempInput.contentEditable = 'true';
-        tempInput.readOnly = false;
+        tempInput.setAttribute('readonly', '');
         tempInput.style.position = 'fixed';
         tempInput.style.top = '0';
-        tempInput.style.left = '-9999px';
+        tempInput.style.left = '0';
+        tempInput.style.width = '2em';
+        tempInput.style.height = '2em';
+        tempInput.style.padding = '0';
+        tempInput.style.border = 'none';
+        tempInput.style.outline = 'none';
+        tempInput.style.boxShadow = 'none';
+        tempInput.style.background = 'transparent';
         tempInput.style.fontSize = '16px'; // 防止 iOS 自動放大畫面
-        tempInput.style.opacity = '0';
+        tempInput.style.opacity = '0.01';
         document.body.appendChild(tempInput);
 
-        const range = document.createRange();
-        range.selectNodeContents(tempInput);
-        const selection = window.getSelection();
-        if (selection) {
-          selection.removeAllRanges();
-          selection.addRange(range);
-        }
-        tempInput.setSelectionRange(0, 999999);
+        tempInput.focus();
+        tempInput.select();
+        tempInput.setSelectionRange(0, code.length);
         document.execCommand('copy');
         tempInput.blur();
         document.body.removeChild(tempInput);
@@ -684,8 +686,20 @@
     }
 
     function handleCopyAndGo(event, code, url) {
+      if (event) event.preventDefault();
       executeCopyText(code);
       showSkincareToast('已成功複製活動字串：【' + code + '】結帳輸入首購現折$130元');
+      setTimeout(() => {
+        try {
+          if (window.top && window.top !== window) {
+            window.top.location.href = url;
+          } else {
+            window.location.href = url;
+          }
+        } catch (e) {
+          window.location.href = url;
+        }
+      }, 400);
     }
 
     function showSkincareToast(msg) {
