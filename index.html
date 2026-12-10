@@ -272,9 +272,9 @@
           </p>
 
           <div class="pt-0.5 sm:pt-1 flex items-center gap-2 flex-wrap w-full">
-            <button onclick="copyPromoCode('NEW99')" type="button" class="font-chironsung w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-[#faefc7] via-[#f4e6a6] to-[#ebd992] hover:from-[#fcf4d9] hover:to-[#e2cd7d] text-[#364C84] font-bold text-[10px] sm:text-xs md:text-sm px-2.5 py-1.5 sm:px-4 sm:py-2.5 rounded-lg sm:rounded-xl shadow hover:shadow-amber-900/15 transition transform active:scale-95 text-center border border-amber-200/60 leading-snug">
-              <i class="fa-solid fa-copy text-[#364C84] text-xs flex-shrink-0"></i>
-              <span class="break-words">點我複製活動字串 (可隨時返回本頁複製)</span>
+            <button onclick="copyPromoCode('NEW99')" type="button" class="relative z-20 font-chironsung w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-[#faefc7] via-[#f4e6a6] to-[#ebd992] hover:from-[#fcf4d9] hover:to-[#e2cd7d] text-[#364C84] font-bold text-[10px] sm:text-xs md:text-sm px-2.5 py-1.5 sm:px-4 sm:py-2.5 rounded-lg sm:rounded-xl shadow hover:shadow-amber-900/15 transition transform active:scale-95 text-center border border-amber-200/60 leading-snug">
+              <i class="fa-solid fa-copy text-[#364C84] text-xs flex-shrink-0 pointer-events-none"></i>
+              <span class="break-words pointer-events-none">點我複製活動字串 (可隨時返回本頁複製)</span>
             </button>
           </div>
         </div>
@@ -286,7 +286,7 @@
     <div class="relative w-full rounded-xl sm:rounded-2xl md:rounded-3xl overflow-hidden shadow-lg sm:shadow-xl group border border-sky-100 bg-white touch-pan-y" id="heroCarousel">
       <div class="relative min-h-[220px] h-56 sm:h-72 md:h-80 lg:h-96 w-full overflow-hidden">
         
-        <!-- Slide 1 (首頁主圖：立即加載，完整漸層停點數值) -->
+        <!-- Slide 1 -->
         <div class="carousel-slide absolute inset-0 opacity-100 transition-opacity duration-700 ease-in-out flex items-center justify-between bg-gradient-to-r from-sky-600 via-cyan-500 to-teal-400 text-white p-3.5 sm:p-7 md:p-12 overflow-hidden">
           <div class="z-10 max-w-[70%] sm:max-w-lg md:max-w-xl space-y-1.5 sm:space-y-3.5 md:space-y-5">
             <span class="inline-block bg-white/20 backdrop-blur-md text-white text-[9px] sm:text-xs md:text-sm font-bold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-white/30 shadow-sm tracking-wide">
@@ -308,7 +308,7 @@
           >
         </div>
 
-        <!-- Slide 2 (修正：移除會導致 iOS Safari 判定不可見而拒絕載入的 loading="lazy") -->
+        <!-- Slide 2 -->
         <div class="carousel-slide absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-700 ease-in-out flex items-center justify-between bg-gradient-to-r from-[#f7f2e7] via-[#f3ebe0] to-[#e8decb] text-stone-800 p-3.5 sm:p-7 md:p-12 overflow-hidden">
           <div class="z-10 max-w-[65%] sm:max-w-md md:max-w-lg space-y-1 sm:space-y-3 md:space-y-4">
             <span class="inline-block bg-white/70 backdrop-blur-sm text-stone-800 text-[9px] sm:text-xs md:text-sm font-black px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-amber-200/60 shadow-sm tracking-wide">
@@ -332,7 +332,7 @@
           >
         </div>
 
-        <!-- Slide 3 (修正：移除 lazy，確保輪播切換時已預載就緒) -->
+        <!-- Slide 3 -->
         <div class="carousel-slide absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-700 ease-in-out flex items-center justify-between bg-gradient-to-r from-[#9b7b66] via-[#b0907a] to-[#c8ab97] text-white p-3.5 sm:p-7 md:p-12 overflow-hidden">
           <div class="z-10 max-w-[62%] sm:max-w-md md:max-w-lg space-y-1 sm:space-y-3 md:space-y-4">
             <span class="inline-block bg-white/20 backdrop-blur-md text-white text-[9px] sm:text-xs md:text-sm font-bold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-white/30">
@@ -358,7 +358,7 @@
 
       </div>
 
-      <!-- Controls (手機版隱藏，平板與電腦版顯示) -->
+      <!-- Controls -->
       <button onclick="prevSlide()" type="button" class="hidden sm:flex absolute left-1.5 sm:left-3 top-1/2 -translate-y-1/2 bg-white/60 hover:bg-white text-gray-800 w-8 h-8 sm:w-10 sm:h-10 rounded-full items-center justify-center backdrop-blur-md transition shadow-md opacity-75 hover:opacity-100 z-20 active:scale-90" aria-label="上一張">
         <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
       </button>
@@ -374,7 +374,7 @@
       </div>
     </div>
 
-    <!-- SECTION 1: 依膚況挑選 (補強最小佔位高度，根除 iOS Safari 0高度不載入Bug) -->
+    <!-- SECTION 1: 依膚況挑選 -->
     <section id="beautySection" class="scroll-mt-4 sm:scroll-mt-8">
       <div class="flex justify-center mb-4 sm:mb-8 px-1">
         <div class="relative inline-flex items-center justify-center text-white px-6 sm:px-12 md:px-16 py-2.5 sm:py-3.5 rounded-full shadow-md sm:shadow-xl border-2 border-sky-200/90 max-w-full">
@@ -448,14 +448,14 @@
       </div>
     </section>
 
-    <!-- SECTION 2: 官網熱銷 TOP 榜 -->
+    <!-- SECTION 2: 官網熱銷 TOP 榜 (修正：阻止瞬間跳轉，確保複製與提示完成後再導向) -->
     <section id="healthSection" class="scroll-mt-4 sm:scroll-mt-8">
       <div class="flex justify-center mb-4 sm:mb-8 px-1">
         <a 
           href="https://www.simplism.com.tw/products/product/" 
           target="_top" 
           onclick="handleCopyAndGo(event, 'NEW99', this.href)" 
-          class="relative inline-flex items-center justify-center text-[#364C84] px-4 sm:px-12 md:px-16 lg:px-20 py-2.5 sm:py-4 md:py-5 rounded-full shadow-lg sm:shadow-xl border-2 border-amber-200/80 transition transform active:scale-95 group max-w-full w-full sm:w-auto no-underline"
+          class="relative z-20 inline-flex items-center justify-center text-[#364C84] px-4 sm:px-12 md:px-16 lg:px-20 py-2.5 sm:py-4 md:py-5 rounded-full shadow-lg sm:shadow-xl border-2 border-amber-200/80 transition transform active:scale-95 group max-w-full w-full sm:w-auto no-underline"
         >
           <div class="absolute inset-0 rounded-full overflow-hidden bg-gradient-to-r from-[#faefc7] via-[#f4e6a6] to-[#ebd992] group-hover:from-[#fcf4d9] group-hover:to-[#e2cd7d] shadow-inner pointer-events-none transition-colors duration-300">
             <div class="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/55 via-white/20 to-transparent rounded-t-full"></div>
@@ -469,7 +469,7 @@
             </div>
           </div>
 
-          <h2 class="relative z-10 text-xs min-[360px]:text-[13px] min-[390px]:text-sm sm:text-lg md:text-2xl lg:text-3xl font-black tracking-tight min-[360px]:tracking-normal sm:tracking-wider shadow-sm whitespace-nowrap flex items-center justify-center">
+          <h2 class="relative z-10 text-xs min-[360px]:text-[13px] min-[390px]:text-sm sm:text-lg md:text-2xl lg:text-3xl font-black tracking-tight min-[360px]:tracking-normal sm:tracking-wider shadow-sm whitespace-nowrap flex items-center justify-center pointer-events-none">
             <span>點我複製活動字串．前往全商品選購</span>
             <svg class="w-3.5 h-3.5 sm:w-6 sm:h-6 md:w-7 md:h-7 inline-block ml-1 sm:ml-2.5 transition-transform duration-300 group-hover:translate-x-1.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M13 5l7 7-7 7"/>
@@ -639,12 +639,14 @@
       if (e.key === 'Escape') closeMembershipModal();
     });
 
-    // 跨世代 iOS (iOS 14 ~ 26+) 剪貼簿安全複製機制
+    // 跨平台桌面版 + iOS/Android 雙保險同步複製機制
     function executeCopyText(code) {
+      // 1. 優先執行同步 execCommand（確保頁面跳轉前已寫入剪貼簿，且不依賴 iframe 權限策略）
+      fallbackCopy(code);
+
+      // 2. 並行執行現代 Clipboard API
       if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard.writeText(code).catch(() => fallbackCopy(code));
-      } else {
-        fallbackCopy(code);
+        navigator.clipboard.writeText(code).catch(() => {});
       }
     }
 
@@ -652,23 +654,26 @@
       try {
         const tempInput = document.createElement('textarea');
         tempInput.value = code;
-        // iOS Safari 相容寫法：不設 readonly 避免 Safari 禁止選取
         tempInput.contentEditable = 'true';
         tempInput.readOnly = false;
+        // 放置於可視視窗邊緣並設極微透明度，避免電腦版 Chrome/Edge 阻擋畫面外元素複製
         tempInput.style.position = 'fixed';
         tempInput.style.top = '0';
-        tempInput.style.left = '-9999px';
-        tempInput.style.fontSize = '16px'; // 防止 iOS 自動放大畫面
-        tempInput.style.opacity = '0';
+        tempInput.style.left = '0';
+        tempInput.style.width = '2em';
+        tempInput.style.height = '2em';
+        tempInput.style.padding = '0';
+        tempInput.style.border = 'none';
+        tempInput.style.outline = 'none';
+        tempInput.style.boxShadow = 'none';
+        tempInput.style.background = 'transparent';
+        tempInput.style.fontSize = '16px';
+        tempInput.style.opacity = '0.01';
+        tempInput.style.zIndex = '-1';
         document.body.appendChild(tempInput);
 
-        const range = document.createRange();
-        range.selectNodeContents(tempInput);
-        const selection = window.getSelection();
-        if (selection) {
-          selection.removeAllRanges();
-          selection.addRange(range);
-        }
+        tempInput.focus({ preventScroll: true });
+        tempInput.select();
         tempInput.setSelectionRange(0, 999999);
         document.execCommand('copy');
         tempInput.blur();
@@ -684,8 +689,18 @@
     }
 
     function handleCopyAndGo(event, code, url) {
+      // 先阻止立即跳轉，確保剪貼簿寫入與提示視窗完成後再導向商品頁
+      if (event) {
+        event.preventDefault();
+      }
       executeCopyText(code);
-      showSkincareToast('已成功複製活動字串：【' + code + '】結帳輸入首購現折$130元');
+      showSkincareToast('已成功複製活動字串：【' + code + '】正在前往全商品頁...');
+      
+      setTimeout(() => {
+        if (url) {
+          window.top.location.href = url;
+        }
+      }, 450);
     }
 
     function showSkincareToast(msg) {
